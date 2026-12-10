@@ -6,5 +6,6 @@ Everything in this folder except this README is **gitignored**. It holds your pr
 - `profile.md` — generated candidate profile.
 - `reviews/` — generated resume reviews.
 - `shortlists/` — generated job matches.
+- `improved/` — improved resume versions and change logs.
 - `tailored/` — per-job tailored resumes and cover letters.
 - `applications.md` — application tracker.

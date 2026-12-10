@@ -35,8 +35,9 @@ Run skills in this order (each can be re-run independently):
 2. `resume-review` — writes `personal/reviews/<date>-review.md`.
 3. `manage-boards` — maintain `data/boards.yml`.
 4. `job-search` — writes `personal/shortlists/<date>-<query>.md`.
-5. `tailor-resume` — writes to `personal/tailored/<company>-<role>/`.
-6. `application-tracker` — updates `personal/applications.md`.
+5. `improve-resume` — writes an improved resume (or a stack variant) to `personal/improved/`.
+6. `tailor-resume` — writes to `personal/tailored/<company>-<role>/`.
+7. `application-tracker` — updates `personal/applications.md`.
 
 ## Rules
 
@@ -45,5 +46,6 @@ Run skills in this order (each can be re-run independently):
 - **Ask before assuming:** If target roles, location, salary, seniority, or work authorization are missing from the profile, ask the user and record the answers in `personal/profile.md`.
 - **Sources:** Every job in a shortlist must include its URL and the board it came from. Do not fabricate listings; if a search returns nothing useful, say so.
 - **Boards:** Respect each board's `access` field. For `login-required` or `manual` boards, ask the user to paste listings rather than trying to bypass logins or scrape aggressively.
+- **Primary regions:** `data/boards.yml` defines `primary_regions` (currently `latam` and `colombia`). Prioritize jobs open to candidates in those regions and flag listings restricted to other regions.
 - **Commits:** Only commit when the user asks.
 - **Skill format:** Each skill is `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter.

@@ -11,7 +11,14 @@
 #   notes                Search tips, quirks, filters
 #   status               seed | confirmed | disabled
 #
+# Top-level `primary_regions` lists the regions the user wants prioritized. The
+# `job-search` skill ranks listings open to these regions first.
+#
 # Entries marked `seed` are starting suggestions; confirm or remove them.
+
+primary_regions:
+  - latam
+  - colombia
 
 boards:
   - name: LinkedIn Jobs
@@ -54,11 +61,16 @@ boards:
     notes: Remote-only.
     status: seed
 
-  - name: Computrabajo
-    url: https://www.computrabajo.com/
-    regions: [latam]
-    languages: [es]
-    type: general
+  - name: Himalayas
+    url: https://himalayas.app/
+    search_url_template: "https://himalayas.app/jobs/api/search?q={query}"
+    regions: [global]
+    languages: [en]
+    type: remote
     access: public-fetch
-    notes: Use the country subdomain (e.g. co., mx., pe.). Confirm the user's country first.
-    status: seed
+    notes: >
+      Remote-only. The website returns 403 to plain fetches, but the public JSON API works
+      (verified 2026-12-10): search at /jobs/api/search?q=<query>&page=<n> (20 per page),
+      browse feed at /jobs/api (cursor pagination). Filter results by the primary regions
+      since many listings restrict candidate countries.
+    status: confirmed

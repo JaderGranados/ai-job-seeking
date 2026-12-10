@@ -17,7 +17,7 @@ description: Search the boards in data/boards.yml for jobs matching the user's p
    - `public-fetch`: fill `search_url_template` and use WebFetch; also use WebSearch with `site:<domain>` as a fallback.
    - `login-required` / `manual`: do not try to bypass. Ask the user to paste listings or links, then process them.
 4. For each listing, capture title, company, location/remote, posted date, URL, board, and key requirements. Open the posting if details are thin.
-5. Score 0–100 against the profile: must-have skills (heaviest), seniority fit, location/remote and authorization fit, salary fit, industry preference, nice-to-haves. Subtract for red flags and excluded keywords.
+5. Score 0–100 against the profile: must-have skills (heaviest), seniority fit, location/remote and authorization fit, salary fit, industry preference, nice-to-haves. Subtract for red flags and excluded keywords. Give a clear bonus to listings open to candidates in the `primary_regions` from `data/boards.yml` (currently `latam` and `colombia`), and flag listings that restrict candidates to other regions as likely ineligible.
 6. Remove duplicates across boards and listings already in `personal/applications.md`.
 7. Write the top results (default 10) with `templates/job-shortlist.template.md` to `personal/shortlists/<YYYY-MM-DD>-<query-slug>.md`. Include boards skipped and why.
 8. Summarize the top 3–5 in chat and offer `tailor-resume` for chosen jobs.

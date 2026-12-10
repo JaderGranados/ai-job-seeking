@@ -5,8 +5,9 @@ An AI-agent-driven toolkit for job hunting. Drop in your resume and the agent wi
 1. Build a structured **profile** of you.
 2. **Review** your resume: what to keep, change, remove, and add.
 3. **Search** a curated, growing list of job boards and score matches against your profile.
-4. **Tailor** your resume and cover letter per job (English or Spanish).
-5. **Track** your applications.
+4. **Improve** your resume into a better general or stack-focused version.
+5. **Tailor** your resume and cover letter per job (English or Spanish).
+6. **Track** your applications.
 
 No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.agents/skills/`), templates, and data files. Works with Claude Code and any agent that reads `AGENTS.md`.
 
@@ -17,6 +18,7 @@ No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.a
    - "Build my profile from my resume." (`resume-profile`)
    - "Review my resume." (`resume-review`)
    - "Add <board> to my boards list." (`manage-boards`)
+   - "Create an improved version of my resume." (`improve-resume`)
    - "Search for jobs." (`job-search`)
    - "Tailor my resume for <job URL>." (`tailor-resume`)
    - "Log that I applied to <company>." (`application-tracker`)
