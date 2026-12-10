@@ -1,0 +1,64 @@
+# Job boards list. Maintained with the `manage-boards` skill.
+#
+# Fields:
+#   name                 Board name
+#   url                  Home page
+#   search_url_template  Search URL with {query} and {location} placeholders (optional)
+#   regions              List of regions/countries covered, or ["global"]
+#   languages            Languages of listings (en, es, ...)
+#   type                 general | remote | tech | freelance | executive | other
+#   access               public-fetch | login-required | manual
+#   notes                Search tips, quirks, filters
+#   status               seed | confirmed | disabled
+#
+# Entries marked `seed` are starting suggestions; confirm or remove them.
+
+boards:
+  - name: LinkedIn Jobs
+    url: https://www.linkedin.com/jobs/
+    search_url_template: "https://www.linkedin.com/jobs/search/?keywords={query}&location={location}"
+    regions: [global]
+    languages: [en, es]
+    type: general
+    access: login-required
+    notes: Full results need login. Ask the user to paste listings.
+    status: seed
+
+  - name: Indeed
+    url: https://www.indeed.com/
+    search_url_template: "https://www.indeed.com/jobs?q={query}&l={location}"
+    regions: [global]
+    languages: [en, es]
+    type: general
+    access: manual
+    notes: Often blocks automated fetching. Prefer pasted listings.
+    status: seed
+
+  - name: RemoteOK
+    url: https://remoteok.com/
+    search_url_template: "https://remoteok.com/remote-{query}-jobs"
+    regions: [global]
+    languages: [en]
+    type: remote
+    access: public-fetch
+    notes: Remote-only. Query is a role/tag slug, e.g. "python".
+    status: seed
+
+  - name: We Work Remotely
+    url: https://weworkremotely.com/
+    search_url_template: "https://weworkremotely.com/remote-jobs/search?term={query}"
+    regions: [global]
+    languages: [en]
+    type: remote
+    access: public-fetch
+    notes: Remote-only.
+    status: seed
+
+  - name: Computrabajo
+    url: https://www.computrabajo.com/
+    regions: [latam]
+    languages: [es]
+    type: general
+    access: public-fetch
+    notes: Use the country subdomain (e.g. co., mx., pe.). Confirm the user's country first.
+    status: seed

@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Read(./personal/**)",
+      "Edit(./personal/**)",
+      "Write(./personal/**)",
+      "Edit(./data/**)",
+      "Write(./data/**)"
+    ],
+    "deny": [
+      "Bash(git push:*)"
+    ]
+  }
+}
