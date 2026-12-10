@@ -18,6 +18,7 @@ No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.a
    - "Build my profile from my resume." (`resume-profile`)
    - "Review my resume." (`resume-review`)
    - "Add <board> to my boards list." (`manage-boards`)
+   - "Analyze this job: <URL>." (`analyze-job`)
    - "Create an improved version of my resume." (`improve-resume`)
    - "Search for jobs." (`job-search`)
    - "Tailor my resume for <job URL>." (`tailor-resume`)

@@ -7,6 +7,7 @@ Everything in this folder except this README is **gitignored**. It holds your pr
 - `reviews/` — generated resume reviews.
 - `shortlists/` — generated job matches.
 - `seen-jobs.md` — registry of jobs already reviewed, so searches do not repeat them.
+- `analyses/` — single-job analyses with verdicts.
 - `improved/` — improved resume versions and change logs.
 - `tailored/` — per-job tailored resumes and cover letters.
 - `applications.md` — application tracker.

@@ -3,16 +3,17 @@
 _Date: {{date}} · Boards searched: {{boards}}_
 
 ## Top matches, by score
+Each `Link` cell is a clickable Markdown link, `[Open](full-url)`.
 Sorted by score (highest first); ties broken by most recent posting date.
 
-| # | Score | Posted | Title | Company | Location / Remote | Board | URL |
-|---|-------|--------|-------|---------|-------------------|-------|-----|
+| # | Score | Posted | Title | Company | Location / Remote | Board | Link |
+|---|-------|--------|-------|---------|-------------------|-------|------|
 
 ## Top matches, most recent first
 Same jobs, sorted by posting date (newest first).
 
-| # | Posted | Score | Title | Company | URL |
-|---|--------|-------|-------|---------|-----|
+| # | Posted | Score | Title | Company | Link |
+|---|--------|-------|-------|---------|------|
 
 ## Details
 ### 1. {{Title}} — {{Company}} (score {{n}}/100)
