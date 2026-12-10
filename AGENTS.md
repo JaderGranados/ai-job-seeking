@@ -34,7 +34,7 @@ Run skills in this order (each can be re-run independently):
 1. `resume-profile` — reads `personal/resume/*` and writes `personal/profile.md`.
 2. `resume-review` — writes `personal/reviews/<date>-review.md`.
 3. `manage-boards` — maintain `data/boards.yml`.
-4. `job-search` — writes `personal/shortlists/<date>-<query>.md`.
+4. `job-search` — writes `personal/shortlists/<date>-<query>.md` (sorted by score and by recency) and logs reviewed jobs in `personal/seen-jobs.md` to avoid repeats.
 5. `improve-resume` — writes an improved resume (or a stack variant) to `personal/improved/`.
 6. `tailor-resume` — writes to `personal/tailored/<company>-<role>/`.
 7. `application-tracker` — updates `personal/applications.md`.
