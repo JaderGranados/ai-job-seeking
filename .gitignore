@@ -7,3 +7,6 @@ personal/*
 *.swp
 .idea/
 .vscode/
+
+# Local tooling
+.venv/

@@ -20,6 +20,7 @@ No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.a
    - "Add <board> to my boards list." (`manage-boards`)
    - "Analyze this job: <URL>." (`analyze-job`)
    - "Create an improved version of my resume." (`improve-resume`)
+   - "Export this resume to PDF." (`export-resume`)
    - "Search for jobs." (`job-search`)
    - "Tailor my resume for <job URL>." (`tailor-resume`)
    - "Log that I applied to <company>." (`application-tracker`)
@@ -32,7 +33,8 @@ No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.a
 | `CLAUDE.md` | Claude Code entry point (imports `AGENTS.md`) |
 | `.agents/skills/` | Skills; `.claude/skills` symlinks here |
 | `data/boards.yml` | Job boards list (grows over time) |
-| `templates/` | Output templates |
+| `templates/` | Output templates and the resume PDF stylesheet |
+| `scripts/` | Markdown-to-PDF converter (WeasyPrint, installed in a local `.venv`) |
 | `personal/` | Your private data (gitignored) |
 
 ## Privacy

@@ -17,11 +17,15 @@ Same jobs, sorted by posting date (newest first).
 
 ## Details
 ### 1. {{Title}} — {{Company}} (score {{n}}/100)
-- URL:
+- Link: [Open posting](full-url)
 - Posted (YYYY-MM-DD, or n/a if the board does not publish it):
 - Why it fits:
 - Gaps / risks:
 - Suggested resume angle:
+
+## Reviewed but below the top N
+| Score | Title | Company | Why not shortlisted | Link |
+|-------|-------|---------|---------------------|------|
 
 ## Boards skipped
 | Board | Reason |

@@ -20,7 +20,7 @@ description: Search the boards in data/boards.yml for jobs matching the user's p
 4. For each listing, capture title, company, location/remote, posted date, URL, board, and key requirements. Open the posting if details are thin.
 5. Score 0–100 against the profile: must-have skills (heaviest), seniority fit, location/remote and authorization fit, salary fit, industry preference, nice-to-haves. Subtract for red flags and excluded keywords. Give a clear bonus to listings open to candidates in the `primary_regions` from `data/boards.yml` (currently `latam` and `colombia`), and flag listings that restrict candidates to other regions as likely ineligible.
 6. Remove duplicates across boards, listings already in `personal/applications.md`, and **listings already in `personal/seen-jobs.md`** (match by URL, or by company + title). Report how many were skipped as already seen. Re-show a seen job only if the user asks, or if its posting changed materially (e.g. reposted with a new date).
-7. Write the top results (default 10) with `templates/job-shortlist.template.md` to `personal/shortlists/<YYYY-MM-DD>-<query-slug>.md`. Include two views of the same jobs: **by score** (highest first, ties broken by newest posting date) and **most recent first** (by posting date, newest first). Include a clickable `Link` column (`[Open](full-url)`) in every table. Show the posted date (`YYYY-MM-DD`) on every entry; use `n/a` if the board does not publish it, and sort those last. Include boards skipped and why.
+7. Write the top results (default 10) with `templates/job-shortlist.template.md` to `personal/shortlists/<YYYY-MM-DD>-<query-slug>.md`. Include two views of the same jobs: **by score** (highest first, ties broken by newest posting date) and **most recent first** (by posting date, newest first). Include a clickable `Link` column (`[Open](full-url)`) in **every** table that lists jobs (top matches by score, most recent first, below-cutoff, and `seen-jobs.md`), and make the `Link:` line in each Details entry a clickable link too. Show the posted date (`YYYY-MM-DD`) on every entry; use `n/a` if the board does not publish it, and sort those last. Include boards skipped and why.
 8. Append every job reviewed in this run (shortlisted and excluded alike) to `personal/seen-jobs.md`, with the outcome. Never delete or rewrite earlier rows.
 9. Summarize the top 3–5 in chat and offer `analyze-job` for a deeper look at chosen jobs, then `tailor-resume`.
 
@@ -30,10 +30,10 @@ description: Search the boards in data/boards.yml for jobs matching the user's p
 
 ## `personal/seen-jobs.md` format
 ```markdown
-| First seen | Posted | Score | Outcome | Title | Company | Board | URL |
-|------------|--------|-------|---------|-------|---------|-------|-----|
+| First seen | Posted | Score | Outcome | Title | Company | Board | Link |
+|------------|--------|-------|---------|-------|---------|-------|------|
 ```
-Outcome is `shortlisted`, `duplicate`, or `excluded: <reason>`.
+Link is `[Open](full-url)`; duplicates are matched by the URL inside it. Outcome is `shortlisted`, `duplicate`, or `excluded: <reason>`.
 
 ## Rules
 - Every entry needs a real URL and source board. Never invent listings; report an empty result honestly.

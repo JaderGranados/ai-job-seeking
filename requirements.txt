@@ -1,0 +1,2 @@
+weasyprint>=70
+markdown>=3.5

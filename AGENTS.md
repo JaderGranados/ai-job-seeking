@@ -24,7 +24,8 @@ This repo helps one job seeker:
 |------|---------|
 | `.agents/skills/` | Skills (canonical location). `.claude/skills` is a symlink to it. |
 | `data/boards.yml` | Job boards list. Edited via the `manage-boards` skill. |
-| `templates/` | Output templates for profile, review, and shortlist. |
+| `templates/` | Output templates for profile, review, shortlist, job analysis, and the resume PDF stylesheet. |
+| `scripts/` | `md_to_pdf.py`: Markdown-to-PDF converter. Needs `.venv/` (see `export-resume`). |
 | `personal/` | **Private, gitignored.** Resume, profile, reviews, shortlists, tailored docs, tracker. |
 
 ## Workflow
@@ -38,7 +39,8 @@ Run skills in this order (each can be re-run independently):
 5. `analyze-job` — analyzes one posting against the profile; writes `personal/analyses/<company>-<role>.md`.
 6. `improve-resume` — writes an improved resume (or a stack variant) to `personal/improved/`.
 7. `tailor-resume` — writes to `personal/tailored/<company>-<role>/`.
-8. `application-tracker` — updates `personal/applications.md`.
+8. `export-resume` — converts a Markdown resume to an ATS-friendly PDF (`scripts/md_to_pdf.py`, `templates/resume.css`).
+9. `application-tracker` — updates `personal/applications.md`.
 
 ## Rules
 
