@@ -1,46 +1,89 @@
 # ai-job-seeking
 
-An AI-agent-driven toolkit for job hunting. Drop in your resume and the agent will:
+An AI-agent-driven toolkit for job hunting. Drop in your resume and the agent will build your profile, review and improve your resume, search a curated list of job boards, analyze and tailor applications per job, export ATS-friendly PDFs, and track where you applied.
 
-1. Build a structured **profile** of you.
-2. **Review** your resume: what to keep, change, remove, and add.
-3. **Search** a curated, growing list of job boards and score matches against your profile.
-4. **Improve** your resume into a better general or stack-focused version.
-5. **Tailor** your resume and cover letter per job (English or Spanish).
-6. **Track** your applications.
+There is no app to run: the repo is a set of agent instructions (`AGENTS.md`), skills (`.agents/skills/`), templates, and data files. It works with Claude Code and with any agent that reads `AGENTS.md`.
 
-No code to install: it is a set of agent instructions (`AGENTS.md`), skills (`.agents/skills/`), templates, and data files. Works with Claude Code and any agent that reads `AGENTS.md`.
+## What it does
+
+1. **Profile**: builds a structured candidate profile from your resume.
+2. **Review**: tells you what to keep, change, remove, and add in your resume.
+3. **Improve**: rewrites the resume into a better general or stack-focused version.
+4. **Search**: scans job boards, scores each job against your profile, and sorts results by score and by recency. Jobs already reviewed are skipped.
+5. **Analyze**: gives an apply/skip verdict for a single posting with an eligibility check, requirements map, and red flags.
+6. **Tailor**: produces a tailored resume, cover letter, and interview notes for a specific job.
+7. **Export**: converts Markdown resumes to ATS-friendly PDFs.
+8. **Track**: logs applications and follow-ups.
+
+## Skills
+
+| Skill | Use it to | Output |
+|-------|-----------|--------|
+| `resume-profile` | Build your profile from the resume in `personal/resume/` | `personal/profile.md` |
+| `resume-review` | Review the resume against your profile | `personal/reviews/<date>-review.md` |
+| `improve-resume` | Create an improved or stack-specific resume version | `personal/improved/` |
+| `manage-boards` | Add, edit, or validate job boards | `data/boards.yml` |
+| `job-search` | Search boards, score and rank jobs | `personal/shortlists/`, `personal/seen-jobs.md` |
+| `analyze-job` | Analyze one posting against your profile | `personal/analyses/` |
+| `tailor-resume` | Tailor resume and cover letter to a job | `personal/tailored/<company>-<role>/` |
+| `export-resume` | Convert a Markdown resume to PDF | `.pdf` next to the source |
+| `application-tracker` | Log applications and statuses | `personal/applications.md` |
 
 ## Quickstart
 
-1. Put your resume in `personal/resume/` (PDF preferred).
-2. Open the repo with your agent (e.g. `claude`) and ask:
-   - "Build my profile from my resume." (`resume-profile`)
-   - "Review my resume." (`resume-review`)
-   - "Add <board> to my boards list." (`manage-boards`)
-   - "Analyze this job: <URL>." (`analyze-job`)
-   - "Create an improved version of my resume." (`improve-resume`)
-   - "Export this resume to PDF." (`export-resume`)
-   - "Search for jobs." (`job-search`)
-   - "Tailor my resume for <job URL>." (`tailor-resume`)
-   - "Log that I applied to <company>." (`application-tracker`)
+1. Clone the repo and open it with your agent (for example `claude`).
+2. Put your resume in `personal/resume/` (PDF preferred; DOCX or Markdown also work).
+3. Ask the agent, in order:
+   - "Build my profile from my resume."
+   - "Review my resume."
+   - "Create an improved version of my resume."
+   - "Search for jobs."
+   - "Analyze this job: `<URL>`."
+   - "Tailor my resume for `<URL>`."
+   - "Export this resume to PDF."
+   - "Log that I applied to `<company>`."
 
-## Layout
+The agent asks for anything missing (target roles, location, salary, work authorization) and records it in your profile.
+
+## PDF export setup
+
+`export-resume` uses [WeasyPrint](https://weasyprint.org/), installed in a local virtual environment:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/md_to_pdf.py path/to/resume.md [output.pdf] [--a4]
+```
+
+WeasyPrint needs the Pango system library. Styling lives in `templates/resume.css`: single column, real text, standard fonts, no tables or images, at most 2 pages.
+
+## Repository layout
 
 | Path | Purpose |
 |------|---------|
-| `AGENTS.md` | Agent instructions and rules |
-| `CLAUDE.md` | Claude Code entry point (imports `AGENTS.md`) |
-| `.agents/skills/` | Skills; `.claude/skills` symlinks here |
-| `data/boards.yml` | Job boards list (grows over time) |
+| `AGENTS.md` | Agent instructions and rules (canonical) |
+| `CLAUDE.md` | Claude Code entry point; imports `AGENTS.md` |
+| `.agents/skills/` | Skills; `.claude/skills` is a symlink to it |
+| `data/boards.yml` | Job boards list and `primary_regions` |
 | `templates/` | Output templates and the resume PDF stylesheet |
-| `scripts/` | Markdown-to-PDF converter (WeasyPrint, installed in a local `.venv`) |
+| `scripts/` | Markdown-to-PDF converter |
 | `personal/` | Your private data (gitignored) |
+
+## Job boards
+
+`data/boards.yml` holds the boards and the regions to prioritize (`primary_regions`). Each board has an `access` level that the agent respects:
+
+- `public-fetch`: the agent can search it directly (for example through a public API or feed).
+- `login-required` / `manual`: the agent does not bypass logins; paste the listings and it will score them.
+
+Entries marked `seed` are starting suggestions; confirm, edit, or remove them. Add your own with the `manage-boards` skill.
 
 ## Privacy
 
-Everything under `personal/` is gitignored. Do not put personal data anywhere else in the repo.
+Everything under `personal/` is gitignored, and so are `.venv/` and exported PDFs. That includes your resume, profile, reviews, shortlists, tailored documents, and the application tracker. Do not put personal data anywhere else in the repo. Before making a fork public, check with `git ls-files` that no personal files are tracked.
 
-## Boards
+## Principles
 
-`data/boards.yml` ships with a few `seed` boards. Confirm, edit, or remove them, and add your own with the `manage-boards` skill.
+- **Honesty:** the agent never invents experience, skills, titles, dates, or metrics. It only reorders and rewords facts from your resume or confirmed by you, and flags gaps.
+- **No login bypass:** boards that require login are handled with pasted listings.
+- **Language:** repository documentation is in English. Resumes and cover letters follow the language of the target job.
