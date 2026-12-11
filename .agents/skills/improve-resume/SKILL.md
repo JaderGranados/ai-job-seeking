@@ -28,6 +28,7 @@ Produces a new resume file from an existing one. Unlike `tailor-resume` (one spe
 
 ## Rules
 - Honesty: only real, confirmed facts. Reword and reorder, never invent.
+- Side projects: omit the Projects section unless the variant targets that technology (for example, include the Rust project only in a Rust variant).
 - Never overwrite the original resume or a previous improved version; always create a new dated file.
 - Keep all output inside `personal/`.
 - For a specific job posting, use `tailor-resume` instead.
