@@ -28,17 +28,23 @@ boards:
     languages: [en, es]
     type: general
     access: login-required
-    notes: Full results need login. Ask the user to paste listings.
-    status: seed
+    notes: >
+      Requires login, so the agent does not search it (and does not try to bypass the login).
+      Open the search yourself, copy the listings or links, and paste them for scoring.
+    status: confirmed
 
   - name: Indeed
-    url: https://www.indeed.com/
-    search_url_template: "https://www.indeed.com/jobs?q={query}&l={location}"
-    regions: [global]
+    url: https://co.indeed.com/
+    search_url_template: "https://co.indeed.com/jobs?q={query}&l={location}"
+    regions: [colombia, latam, global]
     languages: [en, es]
     type: general
     access: manual
-    notes: Often blocks automated fetching. Prefer pasted listings.
+    notes: >
+      Automated requests return 403 with a captcha (verified 2026-12-11 on co.indeed.com and
+      www.indeed.com), and the RSS feed is gone, so the agent does not search it. Open the search
+      URL yourself (co.indeed.com for Colombia; use the remote filter), copy the listings or links,
+      and paste them for scoring. Other country domains follow the same pattern (e.g. mx.indeed.com).
     status: seed
 
   - name: RemoteOK
@@ -48,8 +54,11 @@ boards:
     languages: [en]
     type: remote
     access: public-fetch
-    notes: Remote-only. Query is a role/tag slug, e.g. "python".
-    status: seed
+    notes: >
+      Remote-only. Public JSON API at https://remoteok.com/api returns only the latest ~100 listings
+      (verified 2026-12-11). Many are US/Canada-only, so yield for Colombia/LATAM is low. Filter by
+      the location field.
+    status: confirmed
 
   - name: We Work Remotely
     url: https://weworkremotely.com/
@@ -58,8 +67,11 @@ boards:
     languages: [en]
     type: remote
     access: public-fetch
-    notes: Remote-only.
-    status: seed
+    notes: >
+      Remote-only. Category RSS feeds (e.g. /categories/remote-back-end-programming-jobs.rss) work
+      (verified 2026-12-11). The region label is unreliable (US-only roles appear as "Anywhere"), so
+      check each posting. Low yield for Node/TypeScript in LATAM.
+    status: confirmed
 
   - name: Himalayas
     url: https://himalayas.app/
