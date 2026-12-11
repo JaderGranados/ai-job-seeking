@@ -86,3 +86,107 @@ boards:
       browse feed at /jobs/api (cursor pagination). Filter results by the primary regions
       since many listings restrict candidate countries.
     status: confirmed
+
+  - name: Get on Board
+    url: https://www.getonbrd.com/
+    search_url_template: "https://www.getonbrd.com/api/v0/search/jobs?query={query}&per_page=20"
+    regions: [latam, colombia]
+    languages: [es, en]
+    type: tech
+    access: public-fetch
+    notes: >
+      LATAM-focused tech board. Public JSON API (verified 2026-12-11): paginated with &page=<n>;
+      each job has remote_modality, countries, min/max salary, published_at, and links.public_url.
+      Do not pass the expand parameter (returns 400). Check the countries field for Colombia/LATAM.
+    status: confirmed
+
+  - name: Working Nomads
+    url: https://www.workingnomads.com/
+    search_url_template: "https://www.workingnomads.com/api/exposed_jobs/"
+    regions: [global]
+    languages: [en]
+    type: remote
+    access: public-fetch
+    notes: >
+      Public JSON feed (verified 2026-12-11) with only a small set of listings (about 40). It has no
+      query parameter: filter by title/tags and read the location field (often "CET" or "Global").
+      Low yield.
+    status: confirmed
+
+  - name: Jobicy
+    url: https://jobicy.com/
+    search_url_template: "https://jobicy.com/api/v2/remote-jobs?count=50&geo=latam&tag={query}"
+    regions: [global, latam]
+    languages: [en]
+    type: remote
+    access: public-fetch
+    notes: >
+      Public JSON API (verified 2026-12-11). The geo=latam filter works; check jobGeo for Colombia or
+      LATAM, since many results list "USA" only. Salary fields are present when published.
+    status: confirmed
+
+  - name: Built In
+    url: https://builtin.com/
+    search_url_template: "https://builtin.com/jobs/remote/dev-engineering?search={query}"
+    regions: [global]
+    languages: [en]
+    type: tech
+    access: public-fetch
+    notes: >
+      Mostly US-based tech companies. The search page returns HTML (verified 2026-12-11; no API), so
+      read it with WebFetch at low volume and open each posting to check the location. Many remote
+      roles are US-only; keep only those open to Colombia/LATAM.
+    status: confirmed
+
+  - name: HireLATAM
+    url: https://hirelatam.com/jobs/
+    regions: [latam, colombia]
+    languages: [en, es]
+    type: remote
+    access: manual
+    notes: >
+      LATAM-focused remote jobs. Automated requests are blocked by a Cloudflare captcha (verified
+      2026-12-11), so the agent does not search it. Open the site yourself, copy listings or links,
+      and paste them for scoring.
+    status: confirmed
+
+  - name: "Hacker News: Who is hiring"
+    url: https://news.ycombinator.com/submitted?id=whoishiring
+    search_url_template: "https://hn.algolia.com/api/v1/search?tags=comment,story_{thread_id}&query={query}"
+    regions: [global]
+    languages: [en]
+    type: startup
+    access: public-fetch
+    notes: >
+      Monthly "Ask HN: Who is hiring?" thread, mostly startups. Public Algolia API (verified
+      2026-12-11). Find the current thread id with
+      https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring and use the
+      "Who is hiring" story. Each comment is one job; search words such as "remote", "LATAM",
+      "Colombia", "worldwide", "node", "typescript". Many are US-only, so read each comment.
+    status: confirmed
+
+  - name: Wellfound
+    url: https://wellfound.com/
+    search_url_template: "https://wellfound.com/role/r/backend-engineer"
+    regions: [global]
+    languages: [en]
+    type: startup
+    access: public-fetch
+    notes: >
+      Startup jobs. Role pages such as /role/r/backend-engineer are public HTML (verified
+      2026-12-11: 200 OK, about 230 remote results over 10 pages), but they are heavy and mostly
+      US/Canada. Use low volume, do not use the logged-in app or the /_jobs/ paths (disallowed by
+      robots.txt), and check each posting's location. Applying requires a login.
+    status: confirmed
+
+  - name: Workana
+    url: https://www.workana.com/jobs
+    regions: [latam, colombia]
+    languages: [es, en]
+    type: freelance
+    access: manual
+    notes: >
+      LATAM freelance marketplace (projects, not full-time employment). Automated requests are blocked
+      by a Cloudflare challenge (verified 2026-12-11), so the agent does not search it. Open the site
+      yourself, copy listings or links, and paste them for scoring.
+    status: confirmed
