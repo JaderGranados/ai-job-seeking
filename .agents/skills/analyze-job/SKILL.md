@@ -6,7 +6,7 @@ description: Analyze a single job posting against the user's profile and give an
 # analyze-job
 
 ## Inputs
-- A job URL, a pasted description, or an entry from `personal/shortlists/` or `personal/seen-jobs.md`
+- A job URL, a pasted description, a row number ("#3") from the most recent results table in the chat, or an entry from `personal/shortlists/` or `personal/seen-jobs.md`
 - `personal/profile.md` (target roles, location, salary, work authorization, skills)
 - Optional: `personal/improved/` resume, to cite evidence
 

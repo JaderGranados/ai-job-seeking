@@ -6,7 +6,7 @@ description: Tailor the user's resume and draft a cover letter for a specific jo
 # tailor-resume
 
 ## Inputs
-- A job URL or pasted description (or an entry from a shortlist)
+- A job URL or pasted description, a row number ("#3") from the most recent results table in the chat, or an entry from a shortlist
 - `personal/profile.md` and the resume in `personal/resume/`
 
 ## Steps

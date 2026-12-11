@@ -17,7 +17,7 @@ description: Log job applications and update their status in personal/applicatio
 |--------------|---------|------|-------|-----|--------|-----------|-------|
 ```
 
-Allowed statuses: `saved`, `applied`, `screening`, `interview`, `offer`, `rejected`, `withdrawn`, `ghosted`.
+Allowed statuses: `saved`, `applied`, `screening`, `interview`, `offer`, `rejected`, `withdrawn`, `ghosted`, `closed` (no result, and the user did not say whether it was a rejection or no reply).
 
 ## Steps
 1. Read the tracker. Match existing rows by company + role + URL before adding.
