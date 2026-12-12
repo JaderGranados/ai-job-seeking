@@ -22,6 +22,7 @@ This repo helps one job seeker:
 
 | Path | Purpose |
 |------|---------|
+| `.agents/rules/` | Repository rules by topic (canonical location). `.claude/rules` is a symlink to it. |
 | `.agents/skills/` | Skills (canonical location). `.claude/skills` is a symlink to it. |
 | `data/boards.yml` | Job boards list. Edited via the `manage-boards` skill. |
 | `templates/` | Output templates for profile, review, shortlist, job analysis, and the resume PDF stylesheet. |
@@ -44,11 +45,19 @@ Run skills in this order (each can be re-run independently):
 
 ## Rules
 
-- **Privacy:** Write personal data only under `personal/`. Never put names, contact details, or resume content in tracked files. Never commit `personal/`.
-- **Honesty:** Never invent or inflate experience, skills, titles, dates, or metrics. Suggest rewording only of facts present in the resume or confirmed by the user. Flag gaps instead of papering over them.
+The detailed rules live in `.agents/rules/` (one topic per file; `.claude/rules` is a symlink to it). Read them before acting. The essentials:
+
+| File | Covers |
+|------|--------|
+| `.agents/rules/privacy.md` | Personal data stays in `personal/`; what never gets committed or sent to services |
+| `.agents/rules/honesty.md` | Never invent or inflate; confirmed facts only; label inferences; statuses |
+| `.agents/rules/language.md` | English for the repo; resume language follows the posting |
+| `.agents/rules/sources-and-boards.md` | Board access levels, no login bypass, primary regions, board statuses |
+| `.agents/rules/job-search-and-analysis.md` | Results table format, sorting, numbering, seen-jobs registry, scores are preliminary |
+| `.agents/rules/resumes-and-applications.md` | Resume versions, Projects section rule, tailored folder contents, tracking |
+| `.agents/rules/git-and-commits.md` | Commit only on request; the user pushes; never commit personal data |
+
+Other rules:
+
 - **Ask before assuming:** If target roles, location, salary, seniority, or work authorization are missing from the profile, ask the user and record the answers in `personal/profile.md`.
-- **Sources:** Every job in a shortlist must include its URL and the board it came from. Do not fabricate listings; if a search returns nothing useful, say so.
-- **Boards:** Respect each board's `access` field. For `login-required` or `manual` boards, ask the user to paste listings rather than trying to bypass logins or scrape aggressively.
-- **Primary regions:** `data/boards.yml` defines `primary_regions` (currently `latam` and `colombia`). Prioritize jobs open to candidates in those regions and flag listings restricted to other regions.
-- **Commits:** Only commit when the user asks.
-- **Skill format:** Each skill is `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter.
+- **Skill format:** Each skill is `.agents/skills/<name>/SKILL.md` with `name` and `description` frontmatter. Skills may repeat a rule that matters for them; the files in `.agents/rules/` are the shared source.

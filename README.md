@@ -2,7 +2,7 @@
 
 An AI-agent-driven toolkit for job hunting. Drop in your resume and the agent will build your profile, review and improve your resume, search a curated list of job boards, analyze and tailor applications per job, export ATS-friendly PDFs, and track where you applied.
 
-There is no app to run: the repo is a set of agent instructions (`AGENTS.md`), skills (`.agents/skills/`), templates, and data files. It works with Claude Code and with any agent that reads `AGENTS.md`.
+There is no app to run: the repo is a set of agent instructions (`AGENTS.md`), rules (`.agents/rules/`), skills (`.agents/skills/`), templates, and data files. It works with Claude Code and with any agent that reads `AGENTS.md`.
 
 ## What it does
 
@@ -63,6 +63,7 @@ WeasyPrint needs the Pango system library. Styling lives in `templates/resume.cs
 |------|---------|
 | `AGENTS.md` | Agent instructions and rules (canonical) |
 | `CLAUDE.md` | Claude Code entry point; imports `AGENTS.md` |
+| `.agents/rules/` | Repository rules by topic; `.claude/rules` is a symlink to it |
 | `.agents/skills/` | Skills; `.claude/skills` is a symlink to it |
 | `data/boards.yml` | Job boards list and `primary_regions` |
 | `templates/` | Output templates and the resume PDF stylesheet |
