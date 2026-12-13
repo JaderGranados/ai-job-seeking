@@ -26,21 +26,8 @@ boards:
     notes: >
       Requires login, so the agent does not search it (and does not try to bypass the login).
       Open the search yourself, copy the listings or links, and paste them for scoring.
-    status: confirmed
-
-  - name: Indeed
-    url: https://co.indeed.com/
-    search_url_template: "https://co.indeed.com/jobs?q={query}&l={location}"
-    regions: [colombia, latam, global]
-    languages: [en, es]
-    type: general
-    access: manual
-    notes: >
-      Automated requests return 403 with a captcha (verified 2026-12-11 on co.indeed.com and
-      www.indeed.com), and the RSS feed is gone, so the agent does not search it. Open the search
-      URL yourself (use your country's domain, for example co.indeed.com; apply the remote filter), copy the listings or links,
-      and paste them for scoring. Other country domains follow the same pattern (e.g. mx.indeed.com).
-    status: seed
+    disabled_reason: Cannot be searched without logins or captchas; disabled 2026-12-13 at the user's request.
+    status: disabled
 
   - name: RemoteOK
     url: https://remoteok.com/
@@ -174,14 +161,3 @@ boards:
       robots.txt), and check each posting's location. Applying requires a login.
     status: confirmed
 
-  - name: Workana
-    url: https://www.workana.com/jobs
-    regions: [latam, colombia]
-    languages: [es, en]
-    type: freelance
-    access: manual
-    notes: >
-      LATAM freelance marketplace (projects, not full-time employment). Automated requests are blocked
-      by a Cloudflare challenge (verified 2026-12-11), so the agent does not search it. Open the site
-      yourself, copy listings or links, and paste them for scoring.
-    status: confirmed
