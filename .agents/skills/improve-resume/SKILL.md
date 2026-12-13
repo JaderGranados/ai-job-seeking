@@ -11,7 +11,7 @@ Produces a new resume file from an existing one. Unlike `tailor-resume` (one spe
 - Source resume: a file in `personal/resume/` or a previous version in `personal/improved/` (ask which if several exist)
 - `personal/profile.md`
 - Latest review in `personal/reviews/` (if none, run `resume-review` first or apply the review checklist inline)
-- Optional: variant focus (e.g. `node`, `dotnet`, `rust-junior`) and language (`en` / `es`)
+- Optional: variant focus (e.g. a stack or role such as `backend`, `platform`, or `junior-<language>`) and language (`en` / `es`)
 
 ## Steps
 1. Read the source resume, the profile, and the latest review. Confirm the variant, language, and target page length (default: 2 pages max).
@@ -28,7 +28,7 @@ Produces a new resume file from an existing one. Unlike `tailor-resume` (one spe
 
 ## Rules
 - Honesty: only real, confirmed facts. Reword and reorder, never invent.
-- Side projects: omit the Projects section unless the variant targets that technology (for example, include the Rust project only in a Rust variant).
+- Side projects: omit the Projects section unless the variant targets that technology (for example, include a Rust side project only in a Rust variant).
 - Never overwrite the original resume or a previous improved version; always create a new dated file.
 - Keep all output inside `personal/`.
 - For a specific job posting, use `tailor-resume` instead.

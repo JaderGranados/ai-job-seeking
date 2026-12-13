@@ -8,9 +8,6 @@
       "Write(./personal/**)",
       "Edit(./data/**)",
       "Write(./data/**)"
-    ],
-    "deny": [
-      "Bash(git push:*)"
     ]
   }
 }

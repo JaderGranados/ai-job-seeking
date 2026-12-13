@@ -10,3 +10,8 @@ personal/*
 
 # Local tooling
 .venv/
+
+# Local agent settings and Python caches
+.claude/settings.local.json
+__pycache__/
+*.pyc

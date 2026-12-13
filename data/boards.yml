@@ -11,14 +11,9 @@
 #   notes                Search tips, quirks, filters
 #   status               seed | confirmed | disabled
 #
-# Top-level `primary_regions` lists the regions the user wants prioritized. The
-# `job-search` skill ranks listings open to these regions first.
+# Regions to prioritize and other search settings live in personal/config.yml (gitignored).
 #
 # Entries marked `seed` are starting suggestions; confirm or remove them.
-
-primary_regions:
-  - latam
-  - colombia
 
 boards:
   - name: LinkedIn Jobs
@@ -43,7 +38,7 @@ boards:
     notes: >
       Automated requests return 403 with a captcha (verified 2026-12-11 on co.indeed.com and
       www.indeed.com), and the RSS feed is gone, so the agent does not search it. Open the search
-      URL yourself (co.indeed.com for Colombia; use the remote filter), copy the listings or links,
+      URL yourself (use your country's domain, for example co.indeed.com; apply the remote filter), copy the listings or links,
       and paste them for scoring. Other country domains follow the same pattern (e.g. mx.indeed.com).
     status: seed
 
@@ -56,7 +51,7 @@ boards:
     access: public-fetch
     notes: >
       Remote-only. Public JSON API at https://remoteok.com/api returns only the latest ~100 listings
-      (verified 2026-12-11). Many are US/Canada-only, so yield for Colombia/LATAM is low. Filter by
+      (verified 2026-12-11). Many are US/Canada-only, so yield for candidates in LATAM is low. Filter by
       the location field.
     status: confirmed
 
@@ -97,7 +92,7 @@ boards:
     notes: >
       LATAM-focused tech board. Public JSON API (verified 2026-12-11): paginated with &page=<n>;
       each job has remote_modality, countries, min/max salary, published_at, and links.public_url.
-      Do not pass the expand parameter (returns 400). Check the countries field for Colombia/LATAM.
+      Do not pass the expand parameter (returns 400). Check the countries field for your country or LATAM.
     status: confirmed
 
   - name: Working Nomads
@@ -121,7 +116,7 @@ boards:
     type: remote
     access: public-fetch
     notes: >
-      Public JSON API (verified 2026-12-11). The geo=latam filter works; check jobGeo for Colombia or
+      Public JSON API (verified 2026-12-11). The geo=latam filter works; check jobGeo for your country or
       LATAM, since many results list "USA" only. Salary fields are present when published.
     status: confirmed
 
@@ -135,7 +130,7 @@ boards:
     notes: >
       Mostly US-based tech companies. The search page returns HTML (verified 2026-12-11; no API), so
       read it with WebFetch at low volume and open each posting to check the location. Many remote
-      roles are US-only; keep only those open to Colombia/LATAM.
+      roles are US-only; keep only those open to your region.
     status: confirmed
 
   - name: HireLATAM
@@ -162,7 +157,7 @@ boards:
       2026-12-11). Find the current thread id with
       https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring and use the
       "Who is hiring" story. Each comment is one job; search words such as "remote", "LATAM",
-      "Colombia", "worldwide", "node", "typescript". Many are US-only, so read each comment.
+      "<your country>", "worldwide", "node", "typescript". Many are US-only, so read each comment.
     status: confirmed
 
   - name: Wellfound

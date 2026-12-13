@@ -29,6 +29,19 @@ There is no app to run: the repo is a set of agent instructions (`AGENTS.md`), r
 | `export-resume` | Convert a Markdown resume to PDF | `.pdf` next to the source |
 | `application-tracker` | Log applications and statuses | `personal/applications.md` |
 
+## Use it yourself
+
+1. Install [Claude Code](https://claude.com/claude-code) (or any agent that reads `AGENTS.md`).
+2. Clone the repo, then set up the tooling:
+   ```sh
+   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+   mkdir -p personal/resume
+   cp templates/config.example.yml personal/config.yml   # edit: country, regions, queries, salary target
+   ```
+3. Put your resume in `personal/resume/` and ask the agent: "Build my profile from my resume."
+
+Everything you generate stays in `personal/`, which is gitignored. Nothing about you is stored in the tracked files.
+
 ## Quickstart
 
 1. Clone the repo and open it with your agent (for example `claude`).
@@ -78,6 +91,20 @@ WeasyPrint needs the Pango system library. Styling lives in `templates/resume.cs
 - `login-required` / `manual`: the agent does not bypass logins; paste the listings and it will score them.
 
 Entries marked `seed` are starting suggestions; confirm, edit, or remove them. Add your own with the `manage-boards` skill.
+
+## Search scripts
+
+`scripts/search_boards.py` queries the public boards listed in `data/boards.yml`, filters by your region, drops jobs you have already seen, and prints a compact table, so the agent spends few tokens. `scripts/posting.py <url>` prints one posting in clean, trimmed form. Both read `personal/config.yml`. Sites that need a login or block automation (LinkedIn, Indeed, Workana, HireLATAM) are never searched: paste the listing text instead.
+
+## Responsible use
+
+- Use public APIs and feeds at low volume and follow each site's terms. Board access notes in `data/boards.yml` were verified when written and may change.
+- The agent never invents experience. Review every resume and cover letter before sending it, because you are responsible for what you submit.
+- This project is not affiliated with any job board or employer.
+
+## License
+
+MIT. See `LICENSE`.
 
 ## Privacy
 

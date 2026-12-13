@@ -26,4 +26,4 @@ description: Tailor the user's resume and draft a cover letter for a specific jo
 - Honesty first: reorder, emphasize, and reword real experience only. Never add skills, tools, titles, dates, or metrics that are not in the profile or confirmed by the user.
 - Mirror posting keywords only where they truthfully apply.
 - Ask before including anything new.
-- Side projects: omit the Projects section by default. Include a personal project only when the posting targets that technology (for example, the user's Rust project only for Rust roles). In other resumes, a short mention in the skills line (e.g. "Rust (personal projects)") is enough.
+- Side projects: omit the Projects section by default. Include a personal project only when the posting targets that technology (for example, a Rust side project only for Rust roles). In other resumes, a short mention in the skills line (e.g. "Rust (personal projects)") is enough.

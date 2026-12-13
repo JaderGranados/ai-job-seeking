@@ -1,0 +1,21 @@
+# Copy this file to personal/config.yml (gitignored) and edit it. The search scripts read it.
+country: Mexico                         # your country as boards spell it (change this)
+primary_regions: [latam, mexico]        # regions to prioritize
+region_markers: [mexico, latam, latin america, south america, americas, worldwide, anywhere, global]
+
+queries:                                # search terms sent to the boards
+  - nestjs
+  - node.js backend
+  - typescript backend
+  - senior backend engineer
+
+stack_keywords: [node, nodejs, "node.js", nest, nestjs, typescript]   # a job must mention one near the start to be shown
+boost_keywords: {aws: 3, kubernetes: 2, postgres: 2, rabbitmq: 2, sqs: 2}
+seniority_words: [senior, sr, lead]
+avoid_title: [python, django, ruby, php, java, golang, sales, manager, analyst, designer, recruiter, marketing, account]
+avoid_text: [react, c1, c2]             # words that, repeated in the text, lower the score
+
+salary: {min: 4000, max: 6000, currency: USD, period: month}   # your target, used in analyses
+min_score: 55                           # hide quick-scan scores below this
+top: 15                                 # rows to show
+exclude_text: ["us remote", "usa only", "us-based", "united states only", "canada only", "us only"]   # skip jobs whose title or first lines contain these

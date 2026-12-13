@@ -11,7 +11,7 @@ Fit score: {{n}}/100
 - Seniority asked vs. yours:
 - Stack and domain:
 - Team / company size, if stated:
-- Compensation stated (vs. target 4,000–6,000 USD):
+- Compensation stated (vs. your target in `personal/config.yml`):
 - Location and time-zone rules:
 - Language requirements:
 
@@ -19,8 +19,8 @@ Fit score: {{n}}/100
 | Check | Result | Notes |
 |-------|--------|-------|
 | Remote | | |
-| Open to Colombia / LATAM | | |
-| Not USA-relocation | | |
+| Open to your country / region | | |
+| No relocation needed (or acceptable) | | |
 | Time-zone overlap | | |
 | Contractor vs. employee fits preference | | |
 | Degree / certification requirements | | |
@@ -37,7 +37,7 @@ Fit score: {{n}}/100
 -
 
 ## Application angle
-- Resume variant to use (node / dotnet / rust-junior) and what to emphasize:
+- Resume variant to use (your variant, e.g. backend / platform) and what to emphasize:
 - Honest gaps to address, and how to frame them truthfully:
 - Keywords to mirror (only where true):
 
