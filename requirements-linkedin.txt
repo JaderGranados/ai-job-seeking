@@ -1,0 +1,2 @@
+# Optional: only for scripts/linkedin_search.py. Then run: .venv/bin/playwright install chromium
+playwright>=1.45

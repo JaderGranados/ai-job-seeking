@@ -26,6 +26,9 @@ boards:
     notes: >
       Requires login, so the agent does not search it (and does not try to bypass the login).
       Open the search yourself, copy the listings or links, and paste them for scoring.
+      Optional, at the user's own risk: scripts/linkedin_search.py searches it in a visible browser where
+      the user logs in by hand (see README). It goes against LinkedIn's terms and can restrict the account.
+      It is not run by search_boards.py and this board stays disabled unless the user decides otherwise.
     disabled_reason: Cannot be searched without logins or captchas; disabled 2026-12-13 at the user's request.
     status: disabled
 

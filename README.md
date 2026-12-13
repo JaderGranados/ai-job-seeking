@@ -94,7 +94,9 @@ Entries marked `seed` are starting suggestions; confirm, edit, or remove them. A
 
 ## Search scripts
 
-`scripts/search_boards.py` queries the public boards listed in `data/boards.yml`, filters by your region, drops jobs you have already seen, and prints a compact table, so the agent spends few tokens. `scripts/posting.py <url>` prints one posting in clean, trimmed form. Both read `personal/config.yml`. Sites that need a login or block automation (LinkedIn, Indeed, Workana, HireLATAM) are never searched: paste the listing text instead.
+`scripts/search_boards.py` queries the public boards listed in `data/boards.yml`, filters by your region, drops jobs you have already seen, and prints a compact table, so the agent spends few tokens. `scripts/posting.py <url>` prints one posting in clean, trimmed form. Both read `personal/config.yml`. Sites that need a login or block automation (LinkedIn, Indeed, Workana, HireLATAM) are never searched by these scripts: paste the listing text instead.
+
+**Optional: LinkedIn.** `scripts/linkedin_search.py` searches LinkedIn Jobs in a visible browser where you log in by hand (email or Google). It never sees or stores your password; the session lives in `personal/.browser-profile/` (gitignored). Setup: `.venv/bin/pip install -r requirements-linkedin.txt && .venv/bin/playwright install chromium`, then `.venv/bin/python scripts/linkedin_search.py --login`, then `.venv/bin/python scripts/linkedin_search.py`. It is read-only, low volume, and does not touch any login wall, checkpoint, or captcha: it waits (up to 3 minutes, window open) for you to finish it by hand, and stops if you do not. Otherwise just wait: the window closes by itself. **Automating LinkedIn goes against its terms of use and can get your account restricted: use it at your own risk.** Scores come from the title and company only. To have the `job-search` skill run it on every search, set `linkedin: {enabled: true, queries: 3}` in `personal/config.yml` (default: `false`).
 
 ## Responsible use
 

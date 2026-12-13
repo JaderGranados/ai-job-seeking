@@ -19,3 +19,7 @@ salary: {min: 4000, max: 6000, currency: USD, period: month}   # your target, us
 min_score: 55                           # hide quick-scan scores below this
 top: 15                                 # rows to show
 exclude_text: ["us remote", "usa only", "us-based", "united states only", "canada only", "us only"]   # skip jobs whose title or first lines contain these
+
+# Optional LinkedIn search (scripts/linkedin_search.py). Off by default. It goes against LinkedIn's terms of use and
+# can get your account restricted. Turn it on only if you accept that risk and have run the script with --login.
+linkedin: {enabled: false, queries: 3}   # enabled: job-search also runs it; queries: how many of the queries above to use
